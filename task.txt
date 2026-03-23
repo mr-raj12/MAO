@@ -1,0 +1,34 @@
+The Assignment: Mini Agent Orchestrator
+Context We are looking for engineers who build agents that do work, not just chat. This
+challenge tests your ability to design a small-scale agentic workflow that involves planning,
+async execution, and tool use.
+The Scenario Build a lightweight, event-driven order processing agent in Python or
+TypeScript.
+The agent should expose a single API endpoint that receives a natural language user
+request. Example: "Cancel my order #9921 and email me the confirmation at
+user@example.com."
+Core Requirements
+1. The Planner: Use an LLM (OpenAI API or a local mock) to parse the natural
+language input into a sequence of actionable steps (a simple DAG or list of tasks).
+2. Tool Execution: Implement at least two mock asynchronous functions (tools) that
+the agent can call:
+○ cancel_order(order_id: str) -> Returns a mock success/failure state.
+○ send_email(email: str, message: str) -> Simulates sending an
+email (async sleep for 1 second).
+
+3. The Orchestrator: The system must execute the LLM's plan by calling these dummy
+functions. It should handle the workflow asynchronously.
+4. Guardrails & State: Implement basic error handling. If cancel_order fails
+(simulate a random 20% failure rate), the agent should not execute send_email,
+and instead return a clear failure state to the user.
+Tech Stack Requirements
+● Language: Python or TypeScript
+● Framework: FastAPI (Python) or Express/NestJS (TS)
+● LLM: Direct OpenAI API integration (or a mock service if you prefer not to use a key).
+Do not use heavy frameworks like LangChain; build the core logic yourself.
+Deliverables
+1. A GitHub repository link with clean, documented code.
+2. A README.md explaining your architectural choices (how you handle state, async
+tasks, and LLM unreliability).
+3. [Crucial] A 2-to-3 minute video demonstrating the API working and walking through
+the most complex part of your code.
